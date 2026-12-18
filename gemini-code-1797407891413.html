@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escapade Tropique | Guides de Voyage &amp; Hébergements Océan Indien</title>
+  <meta name="description" content="Guides pratiques, itinéraires et sélection d'hébergements, vols et locations de voitures pour voyager sereinement à La Réunion, l'Île Maurice et Madagascar." />
+  <script src="https://www.booking.com/affiliate/prelanding_sdk"></script>
+  <style>
+    :root {
+      --primary: #003580;
+      --accent: #006ce4;
+      --warm: #febb02;
+      --bg: #f5f7fa;
+      --text: #1a1a1a;
+      --muted: #595959;
+      --card: #ffffff;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
+    .logo span { color: var(--warm); }
+    nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover { text-decoration: underline; }
+    .hero {
+      background: linear-gradient(rgba(0, 53, 128, 0.85), rgba(0, 53, 128, 0.85)),
+                  url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80') center/cover;
+      color: #fff;
+      text-align: center;
+      padding: 4.5rem 5%;
+    }
+    .hero h1 { font-size: 2.3rem; max-width: 780px; margin: 0 auto 1rem; }
+    .hero p { font-size: 1.1rem; max-width: 680px; margin: 0 auto 2rem; opacity: 0.95; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.8rem 1.4rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #0057b8; }
+    .btn-warm {
+      background: var(--warm);
+      color: #111827;
+    }
+    .btn-warm:hover { background: #e5a800; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover { background: #e7f0fd; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; }
+    .trust-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 5%;
+    }
+    .trust-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 3rem 5%; }
+    h2.section-title { font-size: 1.7rem; margin-bottom: 0.5rem; color: var(--primary); }
+    p.section-sub { color: var(--muted); margin-bottom: 2rem; }
+    .widget-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .card img { width: 100%; height: 200px; object-fit: cover; }
+    .card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .tag {
+      display: inline-block;
+      background: #e7f0fd;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+      width: fit-content;
+    }
+    .card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card h3 { color: var(--primary); margin-bottom: 0.5rem; font-size: 1.15rem; }
+    .service-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; flex: 1; }
+    .article-box {
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .article-box h3 { color: var(--primary); margin-bottom: 0.75rem; }
+    .article-box p { margin-bottom: 0.75rem; color: #333; }
+    .article-cta { margin-top: 1rem; }
+    footer {
+      background: #111827;
+      color: #d1d5db;
+      padding: 2.5rem 5%;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+    }
+    .footer-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    footer h4 { color: #fff; margin-bottom: 0.75rem; }
+    .disclosure {
+      max-width: 1100px;
+      margin: 2rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid #374151;
+      font-size: 0.82rem;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Escapade<span>Tropique</span></div>
+  <nav>
+    <a href="#recherche">Rechercher</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#services">Vols &amp; Voitures</a>
+    <a href="#guides">Guides &amp; Conseils</a>
+    <a href="#apropos">À propos</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Préparez votre prochain séjour dans l’Océan Indien</h1>
+  <p>Comparez les hébergements, vols et locations de voitures sur la plateforme officielle Booking.com pour voyager sereinement et au meilleur prix à La Réunion, Maurice et Madagascar.</p>
+  <div class="actions" style="justify-content: center;">
+    <a href="https://www.anrdoezrs.net/click-101960928-15734710?url=https%3A%2F%2Fwww.booking.com%2F" target="_blank" rel="nofollow sponsored noopener" class="btn btn-warm">Rechercher un hébergement</a>
+    <a href="#destinations" class="btn">Explorer nos guides destinations</a>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-grid">
+    <div>&#128274; Réservation sécurisée sur Booking.com</div>
+    <div>&#128176; Meilleurs tarifs &amp; aucun surcoût</div>
+    <div>&#9989; Options d'annulation flexible</div>
+  </div>
+</div>
+
+<main class="container">
+  <section id="recherche">
+    <h2 class="section-title">Rechercher un hébergement en direct</h2>
+    <p class="section-sub">Trouvez les disponibilités et tarifs actualisés directement via Booking.com.</p>
+    <div class="widget-box">
+      <div id="bookingAffiliateWidget_5b25d04c-7ded-4363-ac7e-54e06367a2cb">&nbsp;</div>
+      <img src="https://www.awltovhc.com/image-101960928-17323131" width="1" height="1" border="0" alt="" style="display:none;" />
+    </div>
+  </section>
+
+  <section id="destinations" style="margin-top: 2.5rem;">
+    <h2 class="section-title">Destinations phares</h2>
+    <p class="section-sub">Découvrez nos dossiers complets pour choisir le meilleur point de chute selon votre budget.</p>
+    <div class="grid">
+      <article class="card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=800&q=80" alt="Lagons de La Réunion">
+        <div class="card-body">
+          <span class="tag">La Réunion (974)</span>
+          <h3>Où dormir à La Réunion : Côte Ouest ou Sud Sauvage ?</h3>
+          <p>Comparatif détaillé entre Saint-Gilles-les-Bains pour les plages et Saint-Pierre pour rayonner vers les cirques et le volcan.</p>
+          <div class="actions">
+            <a href="#guide-reunion" class="btn">Lire le guide</a>
+            <a href="https://www.anrdoezrs.net/click-101960928-15734710?url=https%3A%2F%2Fwww.booking.com%2F" target="_blank" rel="nofollow sponsored noopener" class="btn btn-warm">Voir les offres</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80" alt="Hôtel Île Maurice">
+        <div class="card-body">
+          <span class="tag">Île Maurice</span>
+          <h3>Top des hébergements pour un séjour en famille à Grand Baie</h3>
+          <p>Appart-hôtels, villas avec piscine et résidences proches des commodités pour un séjour sans contrainte.</p>
+          <div class="actions">
+            <a href="#guide-maurice" class="btn">Lire le guide</a>
+            <a href="https://www.anrdoezrs.net/click-101960928-15734710?url=https%3A%2F%2Fwww.booking.com%2F" target="_blank" rel="nofollow sponsored noopener" class="btn btn-warm">Voir les offres</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=800&q=80" alt="Nosy Be Madagascar">
+        <div class="card-body">
+          <span class="tag">Madagascar</span>
+          <h3>Préparer son voyage entre Antananarivo et Nosy Be</h3>
+          <p>Nos conseils logistiques pour réserver vos nuits d'étape en centre-ville et vos écolodges en bord de mer.</p>
+          <div class="actions">
+            <a href="#guide-mada" class="btn">Lire le guide</a>
+            <a href="https://www.anrdoezrs.net/click-101960928-15734710?url=https%3A%2F%2Fwww.booking.com%2F" target="_blank" rel="nofollow sponsored noopener" class="btn btn-warm">Voir les offres</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="services" style="margin-top: 3.5rem;">
+    <h2 class="section-title">Services utiles pour votre séjour</h2>
+    <p class="section-sub">Complétez votre réservation en toute sécurité via les services officiels Booking.com, sans frais ajoutés.</p>
+    <div class="grid">
+      <div class="service-card">
+        <span class="tag">Transport aérien</span>
+        <h3>Comparer les vols</h3>
+        <p>Trouvez des billets d'avion au meilleur tarif vers et entre La Réunion, l'Île Maurice, Madagascar et la métropole.</p>
+        <div class="actions">
+          <a href="https://www.tkqlhce.com/click-101960928-15734710?url=https%3A%2F%2Fwww.booking.com%2Fflights%2Findex.html" target="_blank" rel="nofollow sponsored noopener" class="btn btn-outline">Rechercher un vol</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="tag">Mobilité sur place</span>
+        <h3>Louer une voiture</h3>
+        <p>Indispensable pour explorer les cirques, plages et villages en toute liberté : comparez les agences locales et internationales.</p>
+        <div class="actions">
+          <a href="https://www.kqzyfj.com/click-101960928-15734710?url=https%3A%2F%2Fwww.booking.com%2Fcars%2Findex.html" target="_blank" rel="nofollow sponsored noopener" class="btn btn-outline">Comparer les voitures</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="tag">Hébergements</span>
+        <h3>Réserver un logement</h3>
+        <p>Hôtels, appartements, villas ou écolodges : accédez à des tarifs transparents et à des avis clients vérifiés.</p>
+        <div class="actions">
+          <a href="https://www.anrdoezrs.net/click-101960928-15734710?url=https%3A%2F%2Fwww.booking.com%2F" target="_blank" rel="nofollow sponsored noopener" class="btn btn-warm">Voir les hébergements</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="offres-partenaires" style="margin-top: 3.5rem;">
+    <h2 class="section-title">Sélection Booking.com</h2>
+    <p class="section-sub">Explorez directement les offres disponibles sur la plateforme partenaire.</p>
+    <div class="widget-box">
+      <div id="bookingAffiliateWidget_bc0e40b9-5c08-434e-aa56-2758cf14cd7f">&nbsp;</div>
+      <img src="https://www.awltovhc.com/image-101960928-17323132" width="1" height="1" border="0" alt="" style="display:none;" />
+    </div>
+  </section>
+
+  <section id="suggestion-sejour" style="margin-top: 3.5rem;">
+    <h2 class="section-title">Suggestion de séjour</h2>
+    <p class="section-sub">Exemple de recherche pré-remplie modifiable selon vos dates et votre destination.</p>
+    <div class="widget-box">
+      <div id="bookingAffiliateWidget_e893728b-511b-4a33-a796-65c92eaae72a">&nbsp;</div>
+      <img src="https://www.awltovhc.com/image-101960928-17388359" width="1" height="1" border="0" alt="" style="display:none;" />
+    </div>
+  </section>
+
+  <section id="guides" style="margin-top: 3.5rem;">
+    <h2 class="section-title">Guides pratiques &amp; Comparatifs</h2>
+    <p class="section-sub">Nos recommandations éditoriales pour optimiser vos réservations.</p>
+
+    <div class="article-box" id="guide-reunion">
+      <h3>1. Comment choisir son hébergement à La Réunion selon son itinéraire</h3>
+      <p>Pour profiter pleinement de l'île intense sans passer des heures sur la route, il est recommandé de diviser son séjour en deux étapes : 4 nuits sur la côte ouest (Boucan Canot, Saint-Gilles ou La Saline-les-Bains) pour accéder facilement au Maïdo et au lagon, suivies de 3 nuits dans le sud (Saint-Pierre ou Entre-Deux) pour explorer le Piton de la Fournaise et Cilaos.</p>
+      <p><strong>Critères à vérifier avant de réserver :</strong> la présence d'un parking sécurisé si vous louez une voiture, la climatisation en période d'été austral (novembre à avril) et l'annulation flexible.</p>
+      <div class="article-cta">
+        <a href="https://www.anrdoezrs.net/click-101960928-15734710?url=https%3A%2F%2Fwww.booking.com%2F" target="_blank" rel="nofollow sponsored noopener" class="btn btn-warm">Comparer les hôtels sur Booking.com</a>
+      </div>
+    </div>
+
+    <div class="article-box" id="guide-maurice">
+      <h3>2. Hôtel tout compris ou location d'appartement à l'Île Maurice ?</h3>
+      <p>Les voyageurs en couple privilégient souvent les hôtels-boutiques de la côte est ou du Morne pour le calme, tandis que les familles et groupes d'amis réalisent jusqu'à 35 % d'économies en optant pour des résidences équipées à Flic-en-Flac ou Pereybère.</p>
+      <div class="article-cta">
+        <a href="https://www.anrdoezrs.net/click-101960928-15734710?url=https%3A%2F%2Fwww.booking.com%2F" target="_blank" rel="nofollow sponsored noopener" class="btn btn-warm">Comparer les hébergements sur Booking.com</a>
+      </div>
+    </div>
+
+    <div class="article-box" id="guide-mada">
+      <h3>3. Réserver ses hôtels à Madagascar : les bonnes pratiques</h3>
+      <p>À Antananarivo, privilégiez les établissements situés dans les quartiers d'Ivandry, Isoraka ou proches de l'aéroport d'Ivato selon votre heure de vol. À Nosy Be, vérifiez les avis récents concernant les transferts bateau et la qualité de la connexion Wi-Fi.</p>
+      <div class="article-cta">
+        <a href="https://www.anrdoezrs.net/click-101960928-15734710?url=https%3A%2F%2Fwww.booking.com%2F" target="_blank" rel="nofollow sponsored noopener" class="btn btn-warm">Voir les offres sur Booking.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="apropos">
+  <div class="footer-grid">
+    <div>
+      <h4>Escapade Tropique</h4>
+      <p>Média indépendant dédié à la préparation de voyages, aux comparatifs d'hébergements et à la découverte de l'Océan Indien.</p>
+    </div>
+    <div>
+      <h4>Contact &amp; Édition</h4>
+      <p>Édité depuis La Réunion (97420).<br>Contact : contact@escapade-tropique.fr</p>
+    </div>
+  </div>
+  <div class="disclosure">
+    <strong>Transparence &amp; Sécurité :</strong> Escapade Tropique participe à des programmes d'affiliation partenaires (notamment Booking.com). Toutes les réservations et paiements s'effectuent directement sur la plateforme sécurisée Booking.com. Certains liens présents sur ce site peuvent générer une commission sans aucun surcoût pour le voyageur.
+  </div>
+</footer>
+
+<script>
+  (function () {
+    new Booking.AffiliateWidget({
+      iframeSettings: {
+        selector: "bookingAffiliateWidget_5b25d04c-7ded-4363-ac7e-54e06367a2cb",
+        responsive: true
+      },
+      widgetSettings: {
+        destinationurloverride: "http://www.jdoqocy.com/click-101960928-17323131?sid="
+      }
+    });
+
+    new Booking.AffiliateWidget({
+      iframeSettings: {
+        selector: "bookingAffiliateWidget_bc0e40b9-5c08-434e-aa56-2758cf14cd7f",
+        responsive: true
+      },
+      widgetSettings: {
+        destinationurloverride: "http://www.jdoqocy.com/click-101960928-17323132?sid="
+      }
+    });
+
+    new Booking.AffiliateWidget({
+      iframeSettings: {
+        selector: "bookingAffiliateWidget_e893728b-511b-4a33-a796-65c92eaae72a",
+        responsive: true
+      },
+      widgetSettings: {
+        destinationurloverride: "http://www.jdoqocy.com/click-101960928-17388359?sid=",
+        ss: "La Réunion",
+        start: "2027-02-10",
+        end: "2027-02-15",
+        languagecode: "fr",
+        selected_currency: "EUR",
+        clickLabel: "publisher-trip-widget"
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
